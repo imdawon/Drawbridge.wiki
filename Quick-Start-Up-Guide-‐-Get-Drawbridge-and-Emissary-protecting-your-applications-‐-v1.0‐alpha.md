@@ -12,15 +12,25 @@ I'm running Drawbridge on Ubuntu Server, which doesn't have a web browser. Since
 
 Since this is my first time using the Drawbridge Dashboard, a prompt will appear, asking for the server IP or domain name that an Emissary client will use to connect from another network. I'm going to set an IP since I don't want to set up a hostname and DNS records.
 
-I now need to tell Drawbridge about my Minecraft Server so it can route our Emissary clients to it. Under the _Protect new Service_ section, I'll _Name _my service "My Minecraft Server", enter 192.168.1.2 for the IP, and enter 25565 for the port. I click _Submit_, and we now can see our service in the Protected Services section of the dashboard!
+I now need to tell Drawbridge about my Minecraft Server so it can route our Emissary clients to it. Under the _Protect new Service_ section, I'll _Name_ my service "My Minecraft Server", enter 192.168.1.2 for the IP, and enter 25565 for the port. I click _Submit_, and we now can see our service in the Protected Services section of the dashboard!
 
+### Generate files for later use by Emissary client
 Now, we need to generate some files Emissary will need to securely talk to Drawbridge. Click the _Generate button_ next to the _Generate Certificates and Key for an Emissary client_ section. If it works, you should see a message saying _Successfully saved Emissary Certificates and Key to "emissary_certs_and_key_here" to local filesystem_. Keep this in mind as we will need the files saved to this folder later.
 
 Now, go into your router settings page and forward the port 3100, and make sure to set the protocol to TCP. This is so Emissary can talk to Drawbridge later. 
 
 That's all the configuration we need to make in Drawbridge! Now Drawbridge knows where to send traffic when an Emissary client connects to it! 
 
+Next, we will connect to our Minecraft server using Emissary!
+
 ## Connecting to Drawbridge from the Emissary client
 Now, I want to have my friend Matthew join my Minecraft server. He can't connect to the Minecraft server directly, since we have configured it to go through Drawbridge. 
 
-Matthew downloads and runs Emissary on his gaming laptop. On it's first run,
+Matthew downloads and runs Emissary on his gaming laptop. On its first run, it says that the Drawbridge admin needs to send him a key and some certificate files.
+
+If you remember the _Generate files for later use by Emissary client_ step we did earlier, we will send those to Matthew now.
+
+Matthew takes the ca.crt, emissary-mtls-tcp.crt, and emissary-mtls-tcp.key files and places them in the "put_certificates_and_key_from_drawbridge_here" folder that Emissary created.
+
+
+![image](https://github.com/dhens/Drawbridge/assets/11623868/3e9050db-548d-43a6-ad5b-6ac3cc20f380)
