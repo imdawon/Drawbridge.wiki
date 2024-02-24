@@ -1,0 +1,26 @@
+# How do I use Drawbridge and Emissary to simplify and protect my self-hosted services?
+Drawbridge reverse proxy and the Emissary client are designed to simplify serving networked applications, securely, across networks. In practice, Drawbridge sits in front of a self-hosted networked application you want to only serve to authorized users running the Emissary client.
+
+## Protecting a Minecraft Server with Drawbridge
+For this tutorial, we will have a Minecraft server be our networked application we want to protect. 
+
+I am running it on a machine on my LAN and its IP is 192.168.1.2 on the default port, 25565.
+
+I download Drawbridge and install it on the same machine as my Minecraft server. When I run Drawbridge, it tries to open my default browser to access the admin page. 
+
+I'm running Drawbridge on Ubuntu Server, which doesn't have a web browser. Since Drawbridge's admin panel is available for any LAN-networked machine, I'll open http://192.168.1.2:3000 on my other computer.
+
+Since this is my first time using the Drawbridge Dashboard, a prompt will appear, asking for the server IP or domain name that an Emissary client will use to connect from another network. I'm going to set an IP since I don't want to set up a hostname and DNS records.
+
+I now need to tell Drawbridge about my Minecraft Server so it can route our Emissary clients to it. Under the _Protect new Service_ section, I'll _Name _my service "My Minecraft Server", enter 192.168.1.2 for the IP, and enter 25565 for the port. I click _Submit_, and we now can see our service in the Protected Services section of the dashboard!
+
+Now, we need to generate some files Emissary will need to securely talk to Drawbridge. Click the _Generate button_ next to the _Generate Certificates and Key for an Emissary client_ section. If it works, you should see a message saying _Successfully saved Emissary Certificates and Key to "emissary_certs_and_key_here" to local filesystem_. Keep this in mind as we will need the files saved to this folder later.
+
+Now, go into your router settings page and forward the port 3100, and make sure to set the protocol to TCP. This is so Emissary can talk to Drawbridge later. 
+
+That's all the configuration we need to make in Drawbridge! Now Drawbridge knows where to send traffic when an Emissary client connects to it! 
+
+## Connecting to Drawbridge from the Emissary client
+Now, I want to have my friend Matthew join my Minecraft server. He can't connect to the Minecraft server directly, since we have configured it to go through Drawbridge. 
+
+Matthew downloads and runs Emissary on his gaming laptop. On it's first run,
