@@ -1,4 +1,4 @@
-# How do I use Drawbridge and Emissary to simplify and protect my self-hosted services?
+## How do I use Drawbridge and Emissary to simplify and protect my self-hosted services?
 Drawbridge reverse proxy and the Emissary client are designed to simplify serving networked applications, securely, across networks. In practice, Drawbridge sits in front of a self-hosted networked application you want to only serve to authorized users running the Emissary client.
 
 ## Protecting a Minecraft Server with Drawbridge
