@@ -26,11 +26,19 @@ Next, we will connect to our Minecraft server using Emissary!
 ## Connecting to Drawbridge from the Emissary client
 Now, I want to have my friend Matthew join my Minecraft server. He can't connect to the Minecraft server directly, since we have configured it to go through Drawbridge. 
 
-Matthew downloads and runs Emissary on his gaming laptop. On its first run, it says that the Drawbridge admin needs to send him a key and some certificate files.
+Matthew downloads and runs Emissary on his gaming laptop. On its first run, it says that the Drawbridge admin needs to send him a key and some certificate files as pictured below:
+
+![image](https://github.com/dhens/Drawbridge/assets/11623868/3e9050db-548d-43a6-ad5b-6ac3cc20f380)
 
 If you remember the _Generate files for later use by Emissary client_ step we did earlier, we will send those to Matthew now.
 
 Matthew takes the ca.crt, emissary-mtls-tcp.crt, and emissary-mtls-tcp.key files and places them in the "put_certificates_and_key_from_drawbridge_here" folder that Emissary created.
 
+Now, when he launches Emissary he is greeted with a prompt to connect to the Drawbridge server! This is the IP or hostname we used earlier when we first visited the Drawbridge page. This IP or hostname is also shown in the header of the Drawbridge Dashboard, in case you forgot.
+![image](https://github.com/dhens/Drawbridge/assets/11623868/fc9b105e-5f70-4f5a-9a8b-79cf517f355b)
 
-![image](https://github.com/dhens/Drawbridge/assets/11623868/3e9050db-548d-43a6-ad5b-6ac3cc20f380)
+Now, Matthew launches Minecraft and enters the address for the service as listed in Emissary:
+![image](https://github.com/dhens/Drawbridge/assets/11623868/00a8540c-1c2b-4bc2-b051-335b4ba153c0)
+
+Congratulations! If you made it this far, you hopefully are able to access your Drawbridge Protected Service from an authorized Emissary client!
+
