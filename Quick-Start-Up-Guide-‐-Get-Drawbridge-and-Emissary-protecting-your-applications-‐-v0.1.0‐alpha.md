@@ -11,11 +11,15 @@ I download Drawbridge and install it on the same machine as my Minecraft server.
 I'm running Drawbridge on Ubuntu Server, which doesn't have a web browser. Since Drawbridge's admin panel is available for any LAN-networked machine, I'll open http://192.168.1.2:3000 on my other computer.
 
 Since this is my first time using the Drawbridge Dashboard, a prompt will appear, asking for the server IP or domain name that an Emissary client will use to connect from another network. I'm going to set an IP since I don't want to set up a hostname and DNS records.
+![image](https://github.com/dhens/Drawbridge/assets/11623868/28256286-9ae9-42ad-bced-6f34e33744c4)
 
 I now need to tell Drawbridge about my Minecraft Server so it can route our Emissary clients to it. Under the _Protect new Service_ section, I'll _Name_ my service "My Minecraft Server", enter 192.168.1.2 for the IP, and enter 25565 for the port. I click _Submit_, and we now can see our service in the Protected Services section of the dashboard!
+![image](https://github.com/dhens/Drawbridge/assets/11623868/40054a1d-7e06-438e-b0ea-dd5e5b5184b2)
+
 
 ### Generate files for later use by Emissary client
 Now, we need to generate some files Emissary will need to securely talk to Drawbridge. Click the _Generate button_ next to the _Generate Certificates and Key for an Emissary client_ section. If it works, you should see a message saying _Successfully saved Emissary Certificates and Key to "emissary_certs_and_key_here" to local filesystem_. Keep this in mind as we will need the files saved to this folder later.
+![image](https://github.com/dhens/Drawbridge/assets/11623868/010ff640-5aa8-478a-890f-ffee15033d51)
 
 Now, go into your router settings page and forward the port 3100, and make sure to set the protocol to TCP. This is so Emissary can talk to Drawbridge later. 
 
