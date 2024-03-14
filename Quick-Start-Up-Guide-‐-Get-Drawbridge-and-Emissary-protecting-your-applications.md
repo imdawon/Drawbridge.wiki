@@ -15,7 +15,7 @@ Since this is my first time using the Drawbridge Dashboard, a prompt will appear
 I now need to tell Drawbridge about my Minecraft Server so it can route our Emissary clients to it. Under the _Protect new Service_ section, I'll _Name_ my service "My Minecraft Server", enter 127.0.0.1 for the IP, and enter 25565 for the port. If you are running your Minecraft server on a different machine, you should enter that IP here instead of 127.0.0.1.
 
 I click _Submit_, and we now can see our service in the Protected Services section of the dashboard!
-![image](https://github.com/dhens/Drawbridge/assets/11623868/40054a1d-7e06-438e-b0ea-dd5e5b5184b2)
+<img width="1066" alt="image" src="https://github.com/dhens/Drawbridge/assets/11623868/35d3a5e9-0f26-48a5-8ed1-09dd962867db">
 
 ### Generate files for later use by Emissary client
 Now, we need to generate some files Emissary will need to securely talk to Drawbridge. Click the _Generate button_ next to the _Generate Certificates and Key for an Emissary client_ section. If it works, you should see a message saying _Successfully saved Emissary Certificates and Key to "emissary_certs_and_key_here" to local filesystem_. Keep this in mind as we will need the files saved to this folder later.
