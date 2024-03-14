@@ -41,7 +41,7 @@ Matthew takes the ca.crt, emissary-mtls-tcp.crt, and emissary-mtls-tcp.key files
 
 Now, when he launches Emissary he is greeted with a prompt to connect to the Drawbridge server! This is the IP or hostname we used earlier when we first visited the Drawbridge page. This IP or hostname is also shown in the header of the Drawbridge Dashboard, in case you forgot.
 
-Once Matthew enters the Drawbridge IP and port and connects, he can see our Minecraft Protected Service is available on his machine now at localhost:3200!
+Once Matthew enters the Drawbridge IP, our router's public ip from earlier (50.146.228.20) and port and connects, he can see our Minecraft Protected Service is available on his machine now at localhost:3200!
 ![emissary_server_services](https://github.com/dhens/Drawbridge/assets/11623868/0eab6e63-f760-49fd-b244-f94d8ad249b2)
 
 Now, Matthew launches Minecraft and enters the address for the Minecraft Server address and port as it was listed in Emissary:
