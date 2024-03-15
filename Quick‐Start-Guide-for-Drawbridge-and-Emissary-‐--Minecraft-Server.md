@@ -6,7 +6,7 @@ For this tutorial, we will have a Minecraft server be our networked application 
 
 I am running the Minecraft Server on a computer on my network, with an IP of 192.168.1.2 on port 25565. My router's public IP is 50.146.228.20, which we will need to give to people later to connect to Drawbridge.
 
-[I download the latest version of Drawbridge](https://github.com/dhens/Drawbridge/releases) and install it on the same machine as my Minecraft server. When I run Drawbridge, it tries to open my default browser to access the admin page if I am on a Windows machine. 
+[I download the latest version of Drawbridge](https://github.com/dhens/Drawbridge/releases){:target="_blank"} and install it on the same machine as my Minecraft server. When I run Drawbridge, it tries to open my default browser to access the admin page if I am on a Windows machine. 
 **Note that by default the Drawbridge admin panel is only accessible from the machine it is installed on.**
 
 Since this is my first time using the Drawbridge Dashboard, a prompt will appear, asking for the server IP or domain name that an Emissary client will use to connect from another network. I'm going to set my IP to 0.0.0.0 so Drawbridge can listen on all interfaces. I don't want to set up a hostname and DNS records, but a hostname is also valid here.
