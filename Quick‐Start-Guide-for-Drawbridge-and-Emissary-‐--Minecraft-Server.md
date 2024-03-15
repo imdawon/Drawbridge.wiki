@@ -6,36 +6,45 @@ For this tutorial, we will have a Minecraft server be our networked application 
 
 I am running the Minecraft Server on a computer on my network, with an IP of 192.168.1.2 on port 25565. My router's public IP is 50.146.228.20, which we will need to give to people later to connect to Drawbridge.
 
+### Download and Run Drawbridge
 [I download the latest version of Drawbridge](https://github.com/dhens/Drawbridge/releases) and install it on the same machine as my Minecraft server. When I run Drawbridge, it tries to open my default browser to access the admin page if I am on a Windows machine. 
 **Note that by default the Drawbridge admin panel is only accessible from the machine it is installed on.**
 
+### Drawbridge Onboarding
 Since this is my first time using the Drawbridge Dashboard, a prompt will appear, asking for the server IP or domain name that an Emissary client will use to connect from another network. I'm going to set my IP to 0.0.0.0 so Drawbridge can listen on all interfaces. I don't want to set up a hostname and DNS records, but a hostname is also valid here.
 
 <img width="1066" alt="image" src="https://github.com/dhens/Drawbridge/assets/11623868/577bf3df-47e2-48f0-9556-ec87ffee14f9">
 
+### Vocabulary: Protected Services
+A Protected Service is a server that you want to allow Drawbridge to expose to Emissary clients via a proxy. Creating a Protected Service in Drawbridge tells Drawbridge where to route an Emissary client's traffic. In this case, we want to expose a Minecraft server to our Emissary clients.
+
+### Creating a Protected Service in Drawbridge
 I now need to tell Drawbridge about my Minecraft Server so it can route our Emissary clients to it. Under the _Protect new Service_ section, I'll _Name_ my service "My Minecraft Server", enter 127.0.0.1 for the IP, and enter 25565 for the port. If you are running your Minecraft server on a different machine, you should enter that IP here instead of 127.0.0.1.
 
 I click _Submit_, and we now can see our service in the Protected Services section of the dashboard!
 <img width="1066" alt="image" src="https://github.com/dhens/Drawbridge/assets/11623868/24516203-fb73-4f01-bbde-06aa29cadeab">
 
-### Generate files for later use by Emissary client
+### Drawbridge Continued: Generate mTLS Keys
 Now, we need to generate some files Emissary will need to securely talk to Drawbridge. Click the _Generate button_ next to the _Generate Certificates and Key for an Emissary client_ section. If it works, you should see a message saying _Successfully saved Emissary Certificates and Key to "emissary_certs_and_key_here" to local filesystem_. Keep this in mind as we will need the files saved to this folder later.
 ![image](https://github.com/dhens/Drawbridge/assets/11623868/010ff640-5aa8-478a-890f-ffee15033d51)
 
+
+### Forwarding the Drawbridge Port on your Router
 Now, go into your router settings page and forward the port 3100, and make sure to set the protocol to TCP. This is so Emissary can talk to Drawbridge later. 
 
-That's all the configuration we need to make in Drawbridge! Now Drawbridge knows where to send traffic when an Emissary client connects to it! 
+Drawbridge should now be successfully configured! Now Drawbridge knows where to send traffic when an Emissary client connects to it! 
 
-Next, we will connect to our Minecraft server using Emissary!
+Next, we will connect to our Minecraft server using Emissary.
 
 ## Connecting to Drawbridge from the Emissary client
 Now, I want to have my friend Matthew join my Minecraft server. He can't connect to the Minecraft server directly, since we have configured it to go through Drawbridge. 
 
+### Download and Run Emissary
 Matthew downloads and runs Emissary on his gaming laptop. On its first run, it says that the Drawbridge admin needs to send him a key and some certificate files as pictured below:
 
 ![image](https://github.com/dhens/Drawbridge/assets/11623868/3e9050db-548d-43a6-ad5b-6ac3cc20f380)
 
-If you remember the _Generate files for later use by Emissary client_ step we did earlier, we will send those to Matthew now.
+If you remember the [Drawbridge Continued: Generate mTLS Keys](#drawbridge-continued-generate-mtls-keys) step we did earlier, we will send those mTLS files to Matthew now.
 
 Matthew takes the `ca.crt`, `emissary-mtls-tcp.crt`, and `emissary-mtls-tcp.key` files and places them in the "put_certificates_and_key_from_drawbridge_here" folder that Emissary created.
 
