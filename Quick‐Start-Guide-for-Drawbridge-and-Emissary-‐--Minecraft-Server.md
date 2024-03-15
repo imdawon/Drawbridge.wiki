@@ -37,7 +37,7 @@ Matthew downloads and runs Emissary on his gaming laptop. On its first run, it s
 
 If you remember the _Generate files for later use by Emissary client_ step we did earlier, we will send those to Matthew now.
 
-Matthew takes the ca.crt, emissary-mtls-tcp.crt, and emissary-mtls-tcp.key files and places them in the "put_certificates_and_key_from_drawbridge_here" folder that Emissary created.
+Matthew takes the `ca.crt`, `emissary-mtls-tcp.crt`, and `emissary-mtls-tcp.key` files and places them in the "put_certificates_and_key_from_drawbridge_here" folder that Emissary created.
 
 Now, when he launches Emissary he is greeted with a prompt to connect to the Drawbridge server! This is the IP or hostname we used earlier when we first visited the Drawbridge page. This IP or hostname is also shown in the header of the Drawbridge Dashboard, in case you forgot.
 
