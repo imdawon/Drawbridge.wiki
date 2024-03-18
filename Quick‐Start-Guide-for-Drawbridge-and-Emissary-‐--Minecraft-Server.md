@@ -40,7 +40,7 @@ Next, we will connect to our Minecraft server using Emissary.
 Now, I want to have my friend Matthew join my Minecraft server. He can't connect to the Minecraft server directly, since we have configured it to go through Drawbridge. 
 
 ### Download and Run Emissary
-Matthew downloads and runs Emissary on his gaming laptop. On its first run, it says that the Drawbridge admin needs to send him a key and some certificate files as pictured below:
+Matthew [downloads the latest version of Emissary](https://github.com/dhens/Emissary-Daemon/releases) and runs it on his machine. On its first run, it says that the Drawbridge admin needs to send him a key and some certificate files as pictured below:
 
 ![image](https://github.com/dhens/Drawbridge/assets/11623868/3e9050db-548d-43a6-ad5b-6ac3cc20f380)
 
