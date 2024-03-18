@@ -1,3 +1,6 @@
+🎥 View the tutorial video here:
+<blockquote class="twitter-tweet" data-media-max-width="560"><p lang="en" dir="ltr">How to use Drawbridge and Emissary to protect your self-hosted applications in 5 minutes or less 🔒<br><br>This was recorded using Drawbridge v0.4.2-alpha and Emissary v0.2.2-alpha. <a href="https://t.co/xK3jLrsWz8">pic.twitter.com/xK3jLrsWz8</a></p>&mdash; Dawson Hensel (@dawsohen) <a href="https://twitter.com/dawsohen/status/1769827133130740205?ref_src=twsrc%5Etfw">March 18, 2024</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
 ## How does Drawbridge + Emissary work?
 Drawbridge reverse proxy and the Emissary client are designed to simplify serving networked applications, securely, across networks. In practice, Drawbridge sits in front of your self-hosted networked application, and _only_ allows authorized Emissary clients to access protected services.
 
