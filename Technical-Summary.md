@@ -14,6 +14,8 @@ When the user running an Emissary client attempts to connect to the local TCP se
 
 Drawbridge will then route the TCP traffic from Emissary to the requested Protected Service.
 
+### TODO
+Drawbridge admins should be able to specify if the connection made to a Protected Service should attempt to use TLS. This is currently not possible.
 
 ## mTLS
 Since Drawbridge and Emissary are designed to secure your applications, we have taken steps to secure the tunnel between them.
@@ -22,4 +24,6 @@ Since Drawbridge and Emissary are designed to secure your applications, we have 
 Drawbridge uses ECDSA P-384 for the Certificste Authority and the Drawbridge Server certificate. This was chosen due to easy implementation. P-384 was chosen merely because it is bigger than P-256. If performance issues are encountered during benchmarks, we may use a smaller curve.
 
 The minimum TLS version for Drawbridge and Emissary is set to TLSv1.3. 
+
+
 
