@@ -31,6 +31,8 @@ Drawbridge should now be successfully configured! Now Drawbridge knows where to 
 Before we move on, we need to generate an Emissary Bundle. This contains the Emissary client, which allows other machines to connect to Drawbridge and our Protected Minecraft Service. It also contains a unique mTLS key and certificate used by Emissary.
 
 To generate the Emissary Bundle, click on the "Emissary Clients" tab on the menu bar on the left side of the dashboard. Under the Emissary Bundle section, select the desired OS platform, and click Submit. Drawbridge will then give you a "bundle.zip". We will send this to our friend Matthew so he can connect to our Minecraft Server.
+![image](https://github.com/dhens/Drawbridge/assets/11623868/63704946-bec8-4f9a-95da-43b5c94fd126)
+
 
 ## Connecting to Drawbridge from the Emissary client
 Remember, Matthew can't connect to the Minecraft server directly with our WAN IP, since we have exposed the Minecraft Server only to Drawbridge. 
