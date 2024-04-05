@@ -40,6 +40,9 @@ A Protected Service is a self-hosted application you'd like to make available to
 #### Emissary Clients Page
 The Emissary Clients page is where you can create and manage authorized Emissary clients. The Emissary client itself should be shared with users / for deployment exclusively via the Emissary Bundles feature.
 
+![image](https://github.com/dhens/Drawbridge/assets/11623868/d614dd9d-98b0-466d-98a0-47bb346d018e)
+
+
 ##### Emissary Bundles
 An Emissary bundle contains the Emissary application, as well as the certificate, keys, and Drawbridge server IP. An Emissary bundle should be created for each device you want to allow access to your Drawbridge server and Protected Services.
 
@@ -52,5 +55,10 @@ To generate the bundle, Drawbridge executes the following steps:
 6. Save the Drawbridge listening address and port to a txt file
 7. Zip the Emissary client and files from steps 5 and 6 and save in the Drawbridge directory
 8. Return zipped file to Drawbridge admin to download
+
+##### Manage Emissary Device Fleet
+Once an Emissary Bundle is created, an entry gets added to this section (this may take up to 10 seconds). You can view the connection status, IP, and the last time Emissary made a connection to Drawbridge.
+
+You can also revoke an Emissary client's certificate and deny any new connections from that device. You can just as easily restore access to a device.
 
 
