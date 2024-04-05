@@ -1,4 +1,3 @@
-# How does Drawbridge and Emissary work?
 Drawbridge is a cross between a reverse proxy and a bastion host. It sits in front of self-hosted applications, and forwards requests from the Emissary client to those applications. This allows us to expose our applications to the internet with a "drawbridge" keeping uninvited guests out. 
 
 Drawbridge is not designed to sit in front of applications that should be accessible to anyone e.g an e-commerce site. Drawbridge is best used to protect important services that only authorized users can access, like an SSH server or an admin dashboard.
