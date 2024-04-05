@@ -64,4 +64,11 @@ Once an Emissary Bundle is created, an entry gets added to this section (this ma
 
 You can also revoke an Emissary client's certificate and deny any new connections from that device. You can just as easily restore access to a device.
 
+## Emissary
+[The Emissary client](https://github.com/dhens/Emissary-Daemon) is a lightweight daemon that attempts to automatically connect to the Drawbridge server as listed in the bundle/drawbridge.txt file.
 
+Once connected, Emissary will ask Drawbridge to list the available protected services. 
+
+For each Protected Service returned, Emissary will create a tunnel to that service through Drawbridge, and expose the tunnel on the localhost address and a port based on the Protected Service ID.
+
+This is how Emissary can be run 24/7 without interfering with the rest of your network interfaces, like VPNs. In the future, it will be possible to configure DNS names for the Protected Services tunnels instead of having to connect via localhost:xxxx.
