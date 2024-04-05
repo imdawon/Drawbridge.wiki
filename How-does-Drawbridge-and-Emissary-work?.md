@@ -20,6 +20,9 @@ You will use the dashboard to create Protected Services and manage authorized Em
 #### Main Page - Onboarding Popup
 On your first time launching, a popup will appear with a form to configure Drawbridge. This step is _critical_ as the info you enter for the listening address is what is used for the Certificate Authority used to create mTLS keys and certificates for Emissary clients. 
 
+![image](https://github.com/dhens/Drawbridge/assets/11623868/3f52b943-9ed8-4739-ac71-b97de5ecc961)
+
+
 ##### What IP should Drawbridge be accessible from?
 If you enter an IP different than what the Emissary clients will be connecting to, the certificate verification will fail and Emissary clients will reject the handshake presented by Drawbridge. 
 
@@ -35,6 +38,7 @@ Currently, you cannot change your listening IP without breaking things for any e
 
 #### Protected Services
 A Protected Service is a self-hosted application you'd like to make available to authorized Emissary clients. Once you create one, an Emissary client that connects to your Drawbridge server can choose to access it locally on their machine.
+![image](https://github.com/dhens/Drawbridge/assets/11623868/03577507-e941-46de-b968-32d093e1bd78)
 
 #### Emissary Clients Page
 The Emissary Clients page is where you can create and manage authorized Emissary clients. The Emissary client itself should be shared with users / for deployment exclusively via the Emissary Bundles feature.
