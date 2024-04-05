@@ -15,8 +15,7 @@ There are command-line arguments you can pass to modify Drawbridge's behavior:
 The main way to interact with Drawbridge is via the Dashboard. If you're on macOS or Windows, it will open automatically in your default browser. It is also accessible via http://localhost:3000.
 
 You will use the dashboard to create Protected Services and manage authorized Emissary Clients.
-![image](https://github.com/dhens/Drawbridge/assets/11623868/463adf11-53b3-4f1e-96ec-
-
+![image](https://github.com/dhens/Drawbridge/assets/11623868/a1b70d6a-10d4-4d14-be2f-119c59886885)
 
 #### Main Page - Onboarding Popup
 On your first time launching, a popup will appear with a form to configure Drawbridge. This step is _critical_ as the info you enter for the listening address is what is used for the Certificate Authority used to create mTLS keys and certificates for Emissary clients. 
