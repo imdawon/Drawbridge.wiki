@@ -1,0 +1,57 @@
+# How does Drawbridge and Emissary work?
+Drawbridge is a cross between a reverse proxy and a bastion host. It sits in front of self-hosted applications, and forwards requests from the Emissary client to those applications. This allows us to expose our applications to the internet with a "drawbridge" keeping uninvited guests out. 
+
+Drawbridge is not designed to sit in front of applications that should be accessible to anyone e.g an e-commerce site. Drawbridge is best used to protect important services that only authorized users can access, like an SSH server or an admin dashboard.
+
+Even if your self-hosted server is vulnerable, Drawbridge will ensure only authorized Emissary clients can access that self-hosted server. If you ran an ssh server affected by the recent xz backdoor, but only allowed access to it via Drawbridge, your server would not be vulnerable.
+
+## Drawbridge
+### Command-line Arguments
+There are command-line arguments you can pass to modify Drawbridge's behavior:
+- fapi: the listening host and port for the drawbridge dashboard page e.g localhost:3000
+- sqlfile: file name for Drawbridge sqlite databas
+- env: the environment that Drawbridge is running in (production, development). "development" increases logging verbosity.
+
+### Drawbridge Dashboard
+The main way to interact with Drawbridge is via the Dashboard. If you're on macOS or Windows, it will open automatically in your default browser. It is also accessible via http://localhost:3000.
+
+You will use the dashboard to create Protected Services and manage authorized Emissary Clients.
+![image](https://github.com/dhens/Drawbridge/assets/11623868/463adf11-53b3-4f1e-96ec-
+
+
+#### Main Page - Onboarding Popup
+On your first time launching, a popup will appear with a form to configure Drawbridge. This step is _critical_ as the info you enter for the listening address is what is used for the Certificate Authority used to create mTLS keys and certificates for Emissary clients. 
+
+##### What IP should Drawbridge be accessible from?
+If you enter an IP different than what the Emissary clients will be connecting to, the certificate verification will fail and Emissary clients will reject the handshake presented by Drawbridge. 
+
+The IP address entered during this step is usually a WAN address e.g 102.42.100.53. If you enter a WAN address, Drawbridge will listen on all interfaces on _0.0.0.0_. It is possible to enter a LAN address if you only want Drawbridge to be accessible from your LAN. In this case, Drawbridge will only listen on the LAN IP entered in the form.
+
+##### Optional private daily ping
+Optionally, you can choose to have Drawbridge upload a daily ping for me to estimate the amount of daily active Drawbridge users. It has been designed to not allow me to associate a ping with a particular user. There is a [more in-depth post on X explaining how we privately and anonymously collect this metric.](https://x.com/dawsohen/status/1774084320514474072)
+
+##### Closing remarks - Onboarding Popup 
+Once submitted, you can always go back and modify your analytics settings.
+Currently, you cannot change your listening IP without breaking things for any existing Emissary clients. Changing the IP generates a new Certificate Authority, and it will have a new IP value that the Emissary clients won't recognize. This will be fixed in the future to amend all Emissary clients with a new valid certificate.
+
+
+#### Protected Services
+A Protected Service is a self-hosted application you'd like to make available to authorized Emissary clients. Once you create one, an Emissary client that connects to your Drawbridge server can choose to access it locally on their machine.
+
+#### Emissary Clients Page
+The Emissary Clients page is where you can create and manage authorized Emissary clients. The Emissary client itself should be shared with users / for deployment exclusively via the Emissary Bundles feature.
+
+##### Emissary Bundles
+An Emissary bundle contains the Emissary application, as well as the certificate, keys, and Drawbridge server IP. An Emissary bundle should be created for each device you want to allow access to your Drawbridge server and Protected Services.
+
+To generate the bundle, Drawbridge executes the following steps:
+1. Accesses the GitHub Release API to find the latest Emissary release version
+2. Verifies the URL returned by the GitHub API starts with "https://api.github.com/repos/dhens/Emissary-Daemon/releases/" to prevent MitM attacks intercepting our request to GitHub and giving us a malicious URL
+3. Downloads the zipped Emissary client and signature file for the requested platform
+4. Verifies the zipped Emissary file has been signed by the Drawbridge & Emissary Signing Key, which is hardcoded in the Drawbridge binary
+5. Generate the Emissary certificate and mTLS pub/priv key
+6. Save the Drawbridge listening address and port to a txt file
+7. Zip the Emissary client and files from steps 5 and 6 and save in the Drawbridge directory
+8. Return zipped file to Drawbridge admin to download
+
+
