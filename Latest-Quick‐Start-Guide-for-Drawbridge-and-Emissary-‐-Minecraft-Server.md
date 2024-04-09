@@ -11,7 +11,7 @@ For this tutorial, we will have a Minecraft server be our self-hosted server we 
 
 ### Drawbridge Onboarding
 When I run Drawbridge, it opens my default browser (on macOS and Windows) to access the Drawbridge Dashboard.
-**Note that by default the Drawbridge admin panel is only accessible from the machine it is installed on via localhost:3000**
+**Note that by default the Drawbridge admin panel is only accessible from the machine it is installed on via http://localhost:3000**
 
 Since this is my first time using the Drawbridge Dashboard, a setup prompt will appear, asking for the server IP Drawbridge should be accessible from. I will enter my (not real) WAN address. You can find this address by visiting a site like https://ipchicken.com.
 ![image](https://github.com/dhens/Drawbridge/assets/11623868/ae2ead59-f0b1-4171-ae83-f707781f500a)
